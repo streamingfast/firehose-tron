@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.merge_commit_sha || inputs.tag }}
           fetch-depth: 0
@@ -45,5 +45,5 @@ jobs:
         uses: streamingfast/actions/sfreleaser/publish@v1
         with:
           version: ${{ steps.detect.outputs.version || inputs.tag }}
-          build-workflow: docker.yml
+          build-workflow: release.yml
           homebrew-tap-token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
